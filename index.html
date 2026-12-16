@@ -1060,7 +1060,7 @@
     <section class="form-section" id="join"><div class="wrap vote-layout"><div class="vote-copy"><div class="kicker">Campaign vote</div><h2 class="display">Your city.<br>Your voice.</h2><p>No money. No ticket sale. Your registration is stored to measure fan demand and plan a responsible campaign update.</p>
       <div class="pass-reward">
         <h3>Vote → get your fan pass</h3>
-        <p>Vote karte hi tumhe ek numbered digital XO India fan pass milega — story-size PNG download karke WhatsApp/Instagram pe share kar sakte ho. Pass koi ticket ya official credential nahi hai; yeh sirf demand ka proof hai.</p>
+        <p>Vote karte hi tumhe ek numbered digital XO India fan pass milega — story-size PNG download karke WhatsApp/Instagram pe share kar sakte ho, aur confirmation email bhi aayega. Pass koi ticket ya official credential nahi hai; yeh sirf demand ka proof hai.</p>
         <div class="sample-pass" aria-label="Sample fan pass preview">
           <small>XO India // Fan Pass · Sample</small>
           <strong>Fan #212</strong>
@@ -1296,7 +1296,7 @@
     // cannot work here. Set this to a Supabase Edge Function or Cloudflare
     // Worker URL (holding the Resend API key server-side) to enable emails.
     // Empty = skip silently; the fan pass is the primary post-vote reward.
-    const EMAIL_ENDPOINT = '';
+    const EMAIL_ENDPOINT = 'https://dtwqytlholkfofpsnphl.supabase.co/functions/v1/send-vote-email';
 
     function setCount(el, value) {
       if (!el) return;
