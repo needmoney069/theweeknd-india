@@ -854,9 +854,66 @@
     @media (prefers-reduced-motion:reduce) {
       *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
     }
+  
+    /* --- Audit fixes 2026-12-16 --- */
+    .transparency-bar{position:relative;z-index:30;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 44px 9px 16px;background:#140607;border-bottom:1px solid rgba(237,41,23,.45);color:#e8dedb;font-size:11px;line-height:1.5;text-align:center}
+    .transparency-bar strong{color:#fff}
+    .transparency-bar button{background:none;border:0;color:#ff806f;font:700 11px 'DM Mono',monospace;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+    .transparency-bar .tb-dismiss{position:absolute;right:8px;top:50%;transform:translateY(-50%);text-decoration:none;font-size:18px;color:#cfc7c4;min-width:36px;min-height:36px}
+    .transparency-bar[hidden]{display:none}
+    .sticky-vote-bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:14px;z-index:9998;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);padding:10px 10px 10px 18px;border-radius:999px;background:rgba(10,10,13,.94);border:1px solid rgba(237,41,23,.65);box-shadow:0 14px 44px rgba(0,0,0,.75);transition:transform .35s ease;font-size:11px;color:#e8dedb;white-space:nowrap}
+    .sticky-vote-bar.show{transform:translate(-50%,0)}
+    .sticky-vote-bar strong{color:#fff}
+    .sticky-vote-bar a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+    body.has-voted .sticky-vote-bar{display:none}
+    .sound-toggle-pill{bottom:86px}
+    .sound-toggle-pill[aria-pressed="true"]{border-color:#4caf50;color:#b9f6ca}
+    @media(max-width:760px){.sound-toggle-pill{bottom:82px}.sticky-vote-bar{font-size:10px;gap:10px;padding-left:14px}.sticky-vote-bar a{padding:11px 14px}}
+    .city-chip{min-height:44px;padding:10px 16px}
+    .lb-vote-btn{min-height:44px;min-width:68px;padding:10px 14px}
+    .check{grid-template-columns:26px 1fr;font-size:11px}
+    .check input{width:22px;height:22px;accent-color:#000;cursor:pointer}
+    .form-section button[type="submit"]{min-height:58px;padding:0 30px;font-size:12px;font-weight:700}
+    .req{color:#fff;font-weight:700}
+    .field-why{display:block;margin-top:6px;color:#ffe3da;font-size:10px;letter-spacing:.02em;text-transform:none;line-height:1.5}
+    .form-note{grid-column:1/-1;margin:0;color:#ffe9e2;font-size:10.5px;line-height:1.6;letter-spacing:.01em}
+    .form-note a,.check a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .pass-reward{margin-top:26px;max-width:330px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.32);padding:16px}
+    .pass-reward h3{margin:0 0 8px;font:900 italic 20px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.04em}
+    .pass-reward p{max-width:none;margin:0 0 12px}
+    .sample-pass{border:1.5px solid #fff;background:linear-gradient(145deg,#17121d,#08080d);padding:14px;color:#fff}
+    .sample-pass small{display:block;color:#ff806f;letter-spacing:.14em;font-size:9px;text-transform:uppercase}
+    .sample-pass strong{display:block;margin:8px 0 4px;font:900 italic 24px Montserrat,Arial,sans-serif;text-transform:uppercase}
+    .sample-pass span{font-size:10px;color:#d8d2cf;letter-spacing:.08em}
+    #leaderboard h2{hyphens:none;word-break:normal;overflow-wrap:normal}
+    .lb-pref-note{margin:14px 0 0;color:#969399;font-size:11px;line-height:1.6}
+    .share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+    .share-row span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#969399}
+    .share-row button,.share-row a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+    .share-row button:hover,.share-row a:hover{border-color:var(--red);color:#ff806f}
+    .album.no-art{background:radial-gradient(circle at 78% 18%,rgba(237,41,23,.55),transparent 42%),linear-gradient(150deg,#241016,#0b0b10 65%)}
+    .album.no-art::before{width:220px;height:220px;opacity:.9}
+    @media(max-width:760px){.album-duo{grid-column:span 2}}
+    @media(min-width:1920px){.album-duo{grid-column:span 2}}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+    .is-loading{opacity:.55;animation:xoPulse 1.4s ease-in-out infinite}
+    .footer-legal{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}
+    .footer-legal a{color:#d8d2cf;text-decoration:underline;text-underline-offset:3px}
   </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Is this an official concert announcement?","acceptedAnswer":{"@type":"Answer","text":"No. This is an independent, fan-led campaign. It does not sell tickets, take money, or promise a concert, and it is not affiliated with The Weeknd or XO."}},
+    {"@type":"Question","name":"Does voting cost anything?","acceptedAnswer":{"@type":"Answer","text":"No. Voting is free. The campaign never asks for money, donations, or advance ticket payments."}},
+    {"@type":"Question","name":"What happens to my data?","acceptedAnswer":{"@type":"Answer","text":"Your first name, email, preferred cities and ticket-budget range are stored to measure aggregate fan demand. Individual emails are never published or shared; only aggregate totals may be shown to promoters. You can ask for deletion by emailing aayyuusshhw@gmail.com."}}
+  ]}
+  </script>
 </head>
 <body>
+  <div class="transparency-bar" id="transparency-bar" role="note">
+    <span><strong>Independent fan campaign.</strong> No tickets, no money, no concert promise — just fans proving India demand.</span>
+    <button type="button" id="tb-read-note">Read transparency note</button>
+    <button type="button" class="tb-dismiss" id="tb-dismiss" aria-label="Dismiss transparency bar">&times;</button>
+  </div>
   <!-- TRANSPARENCY & COMMUNITY INTENTION MODAL -->
   <div id="transparency-modal" class="xo-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="transparency-title">
     <div class="xo-modal-card">
@@ -894,7 +951,7 @@
       </div>
       <div class="xo-modal-actions">
         <button id="close-transparency-btn" class="xo-confirm-btn">
-          I Understand • Enter & Vote ↗
+          I understand — close note
         </button>
       </div>
     </div>
@@ -936,7 +993,7 @@
     <section class="hero"><div class="hero-grid"><div><div class="kicker">India needs a night to remember</div><h1 class="display">Bring<br>The Weeknd<br>To India.</h1><p class="sub">Not a rumour. Not a repost. A fan-led, data-first campaign proving that India is ready for a world-class The Weeknd performance.</p><div class="hero-actions"><a class="button" href="#join">Add your city →</a><a class="button ghost" href="#albums">Explore the eras</a></div></div><div class="hero-index">Scroll to enter / 19.0760° N · 72.8777° E</div></div></section>
     <div class="ticker" aria-hidden="true"><div class="ticker-inner"><span>India is ready ✦</span><span>Vote your city ✦</span><span>Bring the night to India ✦</span><span>India is ready ✦</span><span>Vote your city ✦</span><span>Bring the night to India ✦</span></div></div>
     <section class="campaign-status"><div class="wrap status-grid"><article class="status-card"><small>01 / Campaign stage</small><h3>Shape the demand.</h3><p>This independent campaign records consented fan demand. It does not sell tickets, promise a concert, or represent the artist.</p><strong>No date confirmed</strong></article><article class="status-card"><small>02 / What your vote does</small><h3>Records demand.</h3><p>City and budget questions create an aggregate, consented picture of fan interest.</p><strong>No money requested</strong></article><article class="status-card"><small>03 / What happens next</small><h3>Build the case.</h3><p>Maintain the secure form, share only aggregate results, then consider responsible promoter outreach.</p><strong>Independent campaign</strong></article></div></section>
-    <section id="mission"><div class="wrap"><div class="section-head"><div><div class="kicker">The mission</div><h2 class="display">Make it<br>impossible<br>to ignore.</h2></div><p class="section-copy">We turn fan energy into credible demand: consented city votes, real ticket intent and an audience profile that professional event partners can actually use.</p></div><div class="statement"><p class="large-copy">Every name on this campaign says the same thing: <em>India is ready.</em></p><div class="stats-group" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;"><div class="data-card"><strong id="vote-total">—</strong><span>Total campaign votes</span></div><div class="data-card"><strong>Free</strong><span>No payments accepted</span></div></div></div><div class="mission-gallery"><div class="image-panel weeknd-archive"><div><small>Archive / live era</small><strong>A voice that moved the world.</strong></div></div><div class="image-panel fan-energy"><div><small>India / fan energy</small><strong>Now give the night a city.</strong></div></div></div></div></section>
+    <section id="mission"><div class="wrap"><div class="section-head"><div><div class="kicker">The mission</div><h2 class="display">Make it<br>impossible<br>to ignore.</h2></div><p class="section-copy">We turn fan energy into credible demand: consented city votes, real ticket intent and an audience profile that professional event partners can actually use.</p></div><div class="statement"><p class="large-copy">Every name on this campaign says the same thing: <em>India is ready.</em></p><div class="stats-group" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;"><div class="data-card"><strong id="vote-total" class="is-loading" aria-live="polite">…</strong><span>Total campaign votes</span></div><div class="data-card"><strong>Free</strong><span>No payments accepted</span></div></div></div><div class="mission-gallery"><div class="image-panel weeknd-archive"><div><small>Archive / live era</small><strong>A voice that moved the world.</strong></div></div><div class="image-panel fan-energy"><div><small>India / fan energy</small><strong>Now give the night a city.</strong></div></div></div></div></section>
     <!-- LIVE SPECTACLE VIDEO SECTION (FULL HD YOUTUBE CONCERT JUKEBOX) -->
     <section class="live-video-section" id="experience">
       <div class="wrap">
@@ -945,16 +1002,16 @@
             <div class="kicker">The Stadium Energy</div>
             <h2 class="display">Feel The<br>Live<br>Spectacle.</h2>
           </div>
-          <p class="section-copy">80,000 voices singing under stadium lasers in Full 1080p HD. Select any performance below to stream official live tour masters.</p>
+          <p class="section-copy">Stadium lasers, one voice, thousands singing back. Pick a live performance below — the featured video is from The Weeknd’s official channel.</p>
         </div>
         <div class="live-video-wrapper">
           <div class="live-video-badge">
             <span class="pulse-dot"></span>
-            <span id="video-current-title">SAVE YOUR TEARS • LIVE AT SOFI STADIUM (1080p HD)</span>
+            <span id="video-current-title">SAVE YOUR TEARS • LIVE (OFFICIAL CHANNEL)</span>
           </div>
           <iframe id="live-concert-iframe" 
-                  src="https://www.youtube-nocookie.com/embed/gMVuut4zpEE?rel=0&modestbranding=1" 
-                  title="The Weeknd Live in Concert - Full HD" 
+                  src="https://www.youtube-nocookie.com/embed/s37x2VSZrLw?rel=0&modestbranding=1" loading="lazy" 
+                  title="The Weeknd — Save Your Tears (Live) on the official YouTube channel" 
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                   referrerpolicy="strict-origin-when-cross-origin" 
                   allowfullscreen 
@@ -962,19 +1019,20 @@
           </iframe>
         </div>
         <div class="footage-switcher">
-          <button type="button" class="footage-btn active" data-vid="gMVuut4zpEE" data-title="SAVE YOUR TEARS • LIVE AT SOFI STADIUM (1080p HD)">
-            ✨ Save Your Tears (SoFi Live)
+          <button type="button" class="footage-btn active" data-vid="s37x2VSZrLw" data-title="SAVE YOUR TEARS • LIVE (OFFICIAL CHANNEL)" aria-pressed="true">
+            ✨ Save Your Tears (Live)
           </button>
-          <button type="button" class="footage-btn" data-vid="431uAQOCzxk" data-title="BLINDING LIGHTS • STADIUM ANTHEM (1080p HD)">
-            🔥 Blinding Lights (Stadium Anthem)
+          <button type="button" class="footage-btn" data-vid="431uAQOCzxk" data-title="BLINDING LIGHTS • LIVE PERFORMANCE">
+            🔥 Blinding Lights (Live)
           </button>
-          <button type="button" class="footage-btn" data-vid="PLukcNB9L3w" data-title="AFTER HOURS • LIVE HBO MASTER (1080p HD)">
-            🌙 After Hours (Live HBO Master)
+          <button type="button" class="footage-btn" data-vid="PLukcNB9L3w" data-title="AFTER HOURS • LIVE PERFORMANCE">
+            🌙 After Hours (Live)
           </button>
-          <button type="button" class="footage-btn" data-vid="A4WgT0QOXhs" data-title="SÃO PAULO 2024 • STADIUM SPECTACLE (FULL HD)">
-            🏟️ São Paulo 2024 (Stadium Show)
+          <button type="button" class="footage-btn" data-vid="A4WgT0QOXhs" data-title="SÃO PAULO 2024 • LIVE PERFORMANCE">
+            🏟️ São Paulo 2024 (Live)
           </button>
         </div>
+        <p class="disc-note" style="margin-top:16px">Videos play via YouTube. The featured performance is from the official channel; other live clips may be fan uploads and availability can change.</p>
       </div>
     </section>
     <section class="community-video" id="videos" aria-labelledby="videos-title">
@@ -986,10 +1044,10 @@
         </div>
         <div class="shorts-heading"><h3>Latest Shorts</h3><a href="https://www.youtube.com/@theweekndindia/shorts" target="_blank" rel="noopener noreferrer">See all on YouTube ↗</a></div>
         <div class="short-grid">
-          <a class="short-card" href="https://www.youtube.com/shorts/YABysJvIjSQ" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd Live: Which Indian City? on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/YABysJvIjSQ/hqdefault.jpg" alt="The Weeknd Live: Which Indian City? video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Take My Breath / Oct 13</small><strong>The Weeknd Live: Which Indian City?</strong><em>Watch on YouTube ↗</em></div></a>
-          <a class="short-card" href="https://www.youtube.com/shorts/aEUAp2lJiZk" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd — Could You Stay Quiet? on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/aEUAp2lJiZk/hqdefault.jpg" alt="The Weeknd — Could You Stay Quiet? video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Die For You / Oct 12</small><strong>The Weeknd — Could You Stay Quiet?</strong><em>Watch on YouTube ↗</em></div></a>
-          <a class="short-card" href="https://www.youtube.com/shorts/NRVRuylTWgg" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd Sang Out of Time With Fans on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/NRVRuylTWgg/hqdefault.jpg" alt="The Weeknd Sang Out of Time With Fans video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Out of Time / Oct 12</small><strong>The Weeknd Sang Out of Time With Fans</strong><em>Watch on YouTube ↗</em></div></a>
-          <a class="short-card" href="https://www.youtube.com/shorts/dDBQ5m3Z7W0" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd in India? Which City First? on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/dDBQ5m3Z7W0/hqdefault.jpg" alt="The Weeknd in India? Which City First? video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Fan campaign / Oct 11</small><strong>The Weeknd in India? Which City First?</strong><em>Watch on YouTube ↗</em></div></a>
+          <a class="short-card" href="https://www.youtube.com/shorts/YABysJvIjSQ" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd Live: Which Indian City? on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/YABysJvIjSQ/hqdefault.jpg" alt="The Weeknd Live: Which Indian City? video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Take My Breath</small><strong>The Weeknd Live: Which Indian City?</strong><em>Watch on YouTube ↗</em></div></a>
+          <a class="short-card" href="https://www.youtube.com/shorts/aEUAp2lJiZk" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd — Could You Stay Quiet? on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/aEUAp2lJiZk/hqdefault.jpg" alt="The Weeknd — Could You Stay Quiet? video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Die For You</small><strong>The Weeknd — Could You Stay Quiet?</strong><em>Watch on YouTube ↗</em></div></a>
+          <a class="short-card" href="https://www.youtube.com/shorts/NRVRuylTWgg" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd Sang Out of Time With Fans on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/NRVRuylTWgg/hqdefault.jpg" alt="The Weeknd Sang Out of Time With Fans video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Out of Time</small><strong>The Weeknd Sang Out of Time With Fans</strong><em>Watch on YouTube ↗</em></div></a>
+          <a class="short-card" href="https://www.youtube.com/shorts/dDBQ5m3Z7W0" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd in India? Which City First? on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/dDBQ5m3Z7W0/hqdefault.jpg" alt="The Weeknd in India? Which City First? video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Fan campaign</small><strong>The Weeknd in India? Which City First?</strong><em>Watch on YouTube ↗</em></div></a>
         </div>
         <p class="video-note">Independent fan channel. YouTube hosts the videos; availability may vary by region.</p>
       </div>
@@ -999,16 +1057,26 @@
       <article class="album-duo" aria-label="Two unreleased live previews by The Weeknd"><span class="type">Unreleased live previews</span><h3>New sounds.<br>Two cities.</h3><div class="duo-links"><a class="duo-link" href="https://www.youtube.com/watch?v=-THVKxV6iAg" target="_blank" rel="noopener noreferrer" aria-label="Watch fan-uploaded Rio live preview on YouTube"><strong>Rio</strong><span>The Weeknd + Anitta<br>Watch live ↗</span></a><a class="duo-link" href="https://www.youtube.com/watch?v=4PppFg0-XvU" target="_blank" rel="noopener noreferrer" aria-label="Watch fan-uploaded Tokyo live preview on YouTube"><strong>Tokyo</strong><span>The Weeknd + Yoko Takahashi<br>Watch live ↗</span></a></div></article>
     </div><p class="disc-note">Archive includes studio albums, landmark releases and two unreleased live previews. Rio and Tokyo open fan-uploaded concert recordings on YouTube; neither song is listed here as an official release. Video availability may change. Artwork is original campaign art direction; official album covers and music are not hosted here.</p></div></section>
     <section class="city-stage"><div class="inner"><div class="kicker">A future India night</div><h2 class="display">One artist.<br>One country.<br>One moment.</h2><p>From Mumbai to Delhi NCR, Bengaluru to Kolkata: every vote creates the evidence needed to take the next serious step.</p><a class="button" href="#join">Choose your city →</a></div></section>
-    <section class="form-section" id="join"><div class="wrap vote-layout"><div class="vote-copy"><div class="kicker">Campaign vote</div><h2 class="display">Your city.<br>Your voice.</h2><p>No money. No ticket sale. Your registration is stored to measure fan demand and plan a responsible campaign update.</p></div><div><form id="interest-form"><div style="opacity:0;position:absolute;top:0;left:0;height:0;width:0;z-index:-1;overflow:hidden;"><input type="text" name="b_hp_field" tabindex="-1" autocomplete="off"></div><label>First name<input name="name" required autocomplete="given-name" placeholder="Your first name"></label><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label class="full" id="city-select-label" style="grid-column:1 / -1;"><div style="display:flex;justify-content:space-between;align-items:center;"><span>Preferred Cities (Choose 1 to 3 cities)</span><span id="city-counter-badge" style="font-size:10px;color:#fff;background:#000;border:1px solid rgba(255,255,255,0.4);padding:2px 8px;border-radius:10px;font-weight:700;">0/3 selected</span></div><div class="city-chips-grid" id="city-chips-container"><button type="button" class="city-chip" data-city="Mumbai">Mumbai</button><button type="button" class="city-chip" data-city="Delhi NCR">Delhi NCR</button><button type="button" class="city-chip" data-city="Bengaluru">Bengaluru</button><button type="button" class="city-chip" data-city="Hyderabad">Hyderabad</button><button type="button" class="city-chip" data-city="Pune">Pune</button><button type="button" class="city-chip" data-city="Chennai">Chennai</button><button type="button" class="city-chip" data-city="Kolkata">Kolkata</button><button type="button" class="city-chip" data-city="Ahmedabad">Ahmedabad</button><button type="button" class="city-chip" data-city="Jaipur">Jaipur</button><button type="button" class="city-chip" data-city="Chandigarh">Chandigarh</button><button type="button" class="city-chip" data-city="Lucknow">Lucknow</button><button type="button" class="city-chip" data-city="Kochi">Kochi</button><button type="button" class="city-chip" data-city="Goa">Goa</button><button type="button" class="city-chip" data-city="Indore">Indore</button><button type="button" class="city-chip" data-city="Other">Other City ✍️</button></div><input type="hidden" name="city" id="selected-cities-hidden" required><div id="city-limit-warning" style="display:none;color:#fff;background:#8b0000;padding:4px 8px;border-radius:4px;font-size:11px;margin-top:4px;">⚠️ You can select up to 3 preferred cities.</div></label><label id="other-city-wrapper" style="display:none;grid-column:1 / -1;">Your Custom City Name<input name="other_city" id="other-city-input" placeholder="Enter your city name (e.g. Surat, Guwahati, Patna)"></label><label>Likely ticket budget<select name="budget" required><option value="">Select a range</option><option>₹3,000–₹6,000</option><option>₹6,000–₹12,000</option><option>₹12,000–₹20,000</option><option>₹20,000+</option></select></label><label class="check full"><input name="consent" type="checkbox" required><span>I understand this is an independent fan campaign—not an official artist, promoter or ticketing website. It does not accept donations or reserve tickets. My submitted details will be stored for campaign-demand planning.</span></label><button class="button full" type="submit">Submit my vote →</button></form><div id="success" role="status" style="display:none;"></div>
+    <section class="form-section" id="join"><div class="wrap vote-layout"><div class="vote-copy"><div class="kicker">Campaign vote</div><h2 class="display">Your city.<br>Your voice.</h2><p>No money. No ticket sale. Your registration is stored to measure fan demand and plan a responsible campaign update.</p>
+      <div class="pass-reward">
+        <h3>Vote → get your fan pass</h3>
+        <p>Vote karte hi tumhe ek numbered digital XO India fan pass milega — story-size PNG download karke WhatsApp/Instagram pe share kar sakte ho. Pass koi ticket ya official credential nahi hai; yeh sirf demand ka proof hai.</p>
+        <div class="sample-pass" aria-label="Sample fan pass preview">
+          <small>XO India // Fan Pass · Sample</small>
+          <strong>Fan #212</strong>
+          <span>YOUR NAME · YOUR CITY · theweeknd.co.in</span>
+        </div>
+      </div></div><div><form id="interest-form"><div style="opacity:0;position:absolute;top:0;left:0;height:0;width:0;z-index:-1;overflow:hidden;"><input type="text" name="b_hp_field" tabindex="-1" autocomplete="off"></div><label>First name <span class="req" aria-hidden="true">*</span><input name="name" required autocomplete="given-name" placeholder="Your first name"></label><label>Email address <span class="req" aria-hidden="true">*</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"><span class="field-why">For campaign updates only. Never published.</span></label><label class="full" id="city-select-label" style="grid-column:1 / -1;"><div style="display:flex;justify-content:space-between;align-items:center;"><span>Preferred Cities — choose 1 to 3 <span class="req" aria-hidden="true">*</span></span><span id="city-counter-badge" style="font-size:10px;color:#fff;background:#000;border:1px solid rgba(255,255,255,0.4);padding:2px 8px;border-radius:10px;font-weight:700;">0/3 selected</span></div><div class="city-chips-grid" id="city-chips-container"><button type="button" class="city-chip" data-city="Mumbai">Mumbai</button><button type="button" class="city-chip" data-city="Delhi NCR">Delhi NCR</button><button type="button" class="city-chip" data-city="Bengaluru">Bengaluru</button><button type="button" class="city-chip" data-city="Hyderabad">Hyderabad</button><button type="button" class="city-chip" data-city="Pune">Pune</button><button type="button" class="city-chip" data-city="Chennai">Chennai</button><button type="button" class="city-chip" data-city="Kolkata">Kolkata</button><button type="button" class="city-chip" data-city="Ahmedabad">Ahmedabad</button><button type="button" class="city-chip" data-city="Jaipur">Jaipur</button><button type="button" class="city-chip" data-city="Chandigarh">Chandigarh</button><button type="button" class="city-chip" data-city="Lucknow">Lucknow</button><button type="button" class="city-chip" data-city="Kochi">Kochi</button><button type="button" class="city-chip" data-city="Goa">Goa</button><button type="button" class="city-chip" data-city="Indore">Indore</button><button type="button" class="city-chip" data-city="Other">Other City ✍️</button></div><input type="hidden" name="city" id="selected-cities-hidden" required><div id="city-limit-warning" style="display:none;color:#fff;background:#8b0000;padding:4px 8px;border-radius:4px;font-size:11px;margin-top:4px;">⚠️ You can select up to 3 preferred cities.</div></label><label id="other-city-wrapper" style="display:none;grid-column:1 / -1;">Your Custom City Name<input name="other_city" id="other-city-input" placeholder="Enter your city name (e.g. Surat, Guwahati, Patna)"></label><label>Likely ticket budget <span class="req" aria-hidden="true">*</span><select name="budget" required aria-describedby="budget-why"><option value="">Select a range</option><option>₹3,000–₹6,000</option><option>₹6,000–₹12,000</option><option>₹12,000–₹20,000</option><option>₹20,000+</option></select><span class="field-why" id="budget-why">Required — it helps the promoter brief show realistic ticket demand. Aggregate only.</span></label><label class="check full"><input name="consent" type="checkbox" required><span>I understand this is an independent fan campaign—not an official artist, promoter or ticketing website. It does not accept donations or reserve tickets. My submitted details will be stored for campaign-demand planning. See <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span></label><button class="button full" type="submit">Submit my vote →</button>
+      <p class="form-note">Privacy in one line: we store your name, email, cities and budget only to measure aggregate demand; individual details are never published or sold, and you can ask for deletion anytime at <a href="mailto:aayyuusshhw@gmail.com">aayyuusshhw@gmail.com</a>.</p></form><div id="success" role="status" style="display:none;"></div>
 
-        <!-- DIGITAL VERIFIED FAN PASS -->
+        <!-- DIGITAL FAN PASS (fan-made, non-official) -->
         <div id="vip-pass-container" class="vip-pass-container">
           <div class="pass-top-bar">
-            <div class="pass-brand">XO INDIA // OFFICIAL FAN PASS</div>
-            <div class="pass-badge">✦ VERIFIED VOTER</div>
+            <div class="pass-brand">XO INDIA // FAN PASS</div>
+            <div class="pass-badge">✦ VOTE RECORDED</div>
           </div>
           <div class="pass-id-block">
-            <div class="pass-id-label">OFFICIAL VOTER PASS ID</div>
+            <div class="pass-id-label">FAN PASS ID</div>
             <div class="pass-id-val" id="pass-id-number">XO-IND-0150</div>
           </div>
           <div class="pass-meta-grid">
@@ -1026,7 +1094,7 @@
             </div>
             <div class="pass-meta-item">
               <span>DEMAND STATUS</span>
-              <strong class="green">RECORDED IN SUPABASE ✓</strong>
+              <strong class="green">VOTE RECORDED ✓</strong>
             </div>
           </div>
           <div class="pass-barcode">
@@ -1036,7 +1104,7 @@
             <div style="width:6px"></div><div style="width:2px"></div><div style="width:3px"></div>
             <div style="width:1px"></div><div style="width:5px"></div><div style="width:3px"></div>
           </div>
-          <div class="pass-disclaimer">Non-ticketing demand credential • Share to prove India is ready</div>
+          <div class="pass-disclaimer">Fan-made pass — not a ticket or official credential • Share to prove India is ready</div>
           <div class="pass-actions">
             <button type="button" id="btn-download-pass" class="btn-pass-action btn-pass-download">
               📥 Download Story Pass (PNG)
@@ -1058,41 +1126,48 @@
         <div class="section-head">
           <div>
             <div class="kicker">Live Fan Demand</div>
-            <h2 class="display">City<br>Leader-<br>board.</h2>
+            <h2 class="display">City<br>Leaderboard.</h2>
           </div>
           <p class="section-copy">City preferences submitted by campaign participants. These counts measure interest, not verified identities or ticket reservations.</p>
         </div>
         
         <div class="leaderboard-pulse" id="lb-live-pulse">
           <span class="pulse-dot"></span>
-          <span>LIVE CAMPAIGN PULSE: <strong id="pulse-live-fans" style="color:#fff;">149+</strong> Fans Recorded across <strong id="pulse-live-cities" style="color:#fff;">15+</strong> Cities</span>
+          <span>LIVE CAMPAIGN PULSE: <strong id="pulse-live-fans" class="is-loading" style="color:#fff;">…</strong> Fans Recorded across <strong id="pulse-live-cities" class="is-loading" style="color:#fff;">…</strong> Cities</span>
         </div>
 
         <div class="leaderboard-stats">
           <div class="stat-card">
-            <div class="stat-value" id="lb-total-fans">-</div>
+            <div class="stat-value is-loading" id="lb-total-fans">…</div>
             <div class="stat-label">Total Fans Registered</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" id="lb-cities">-</div>
+            <div class="stat-value is-loading" id="lb-cities">…</div>
             <div class="stat-label">Cities Represented</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value"><span id="lb-goal-current">-</span> <span style="font-size: 16px; opacity: 0.5;">/ 10,000</span></div>
-            <div class="stat-label">Target Goal</div>
+            <div class="stat-value"><span id="lb-goal-current" class="is-loading">…</span> <span style="font-size: 16px; opacity: 0.5;">/ 10,000</span></div>
+            <div class="stat-label">Target Goal · <span id="lb-goal-pct">…</span> of 10,000</div>
             <div class="goal-progress-bg">
               <div class="goal-progress-fill" id="lb-goal-bar"></div>
             </div>
           </div>
         </div>
 
+        <p class="lb-pref-note" id="lb-pref-note">City counts are preferences: each fan can choose up to 3 cities, so city totals add up to more than the number of fans.</p>
         <div class="leaderboard-table" id="leaderboard-table">
           <!-- Populated by JS -->
         </div>
 
         <div class="leaderboard-banner">
           <p>Jitne zyada log judenge, utni mazboot awaaz hogi. Every vote counts.</p>
-          <a href="https://instagram.com/theweeknd.co.in" target="_blank" class="banner-btn">FOLLOW @theweeknd.co.in for tour updates ↗</a>
+          <a href="https://instagram.com/theweeknd.co.in" target="_blank" rel="noopener" class="banner-btn">FOLLOW @theweeknd.co.in for campaign updates ↗</a>
+          <div class="share-row" aria-label="Share this campaign">
+            <span>Share the campaign</span>
+            <a id="share-wa" href="https://wa.me/?text=Maine%20The%20Weeknd%20ko%20India%20laane%20ke%20liye%20vote%20kar%20diya!%20Tum%20bhi%20apne%20city%20ke%20liye%20vote%20karo%3A%20https%3A%2F%2Ftheweeknd.co.in" target="_blank" rel="noopener">WhatsApp ↗</a>
+            <a id="share-x" href="https://twitter.com/intent/tweet?text=I%20voted%20to%20bring%20The%20Weeknd%20to%20India.%20Vote%20for%20your%20city%3A&url=https%3A%2F%2Ftheweeknd.co.in" target="_blank" rel="noopener">Post on X ↗</a>
+            <button type="button" id="share-copy">Copy link</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1144,10 +1219,19 @@
               Global artists tabhi tour routing me naye countries add karte hain jab unhe verified demand, stadium logistics, aur fanbase size ka solid proof mile. Coldplay, Travis Scott, aur Dua Lipa ke India tours ne dikha diya hai ki India stadium-scale live music ke liye ready hai. Hum sab ek hokar apni awaaz ko impossible to ignore bana rahe hain.
             </div>
           </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" aria-expanded="false">
+          <span>Mera data (email/city) kahan jaata hai? / What happens to my data?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Tumhara first name, email, preferred cities aur ticket-budget range sirf aggregate fan demand measure karne ke liye store hota hai. Individual naam ya email kabhi publish ya share nahi hota — promoters ko sirf totals (jaise “Mumbai: 96 preferences”) dikhaye ja sakte hain. Data delete karwana ho ya updates band karne hon, toh <a href="mailto:aayyuusshhw@gmail.com">aayyuusshhw@gmail.com</a> pe email kar do. Details: <a href="privacy.html">Privacy Policy</a>.
+        </div>
+      </div>
         </div>
       </div>
     </section>
-    <section class="feedback-section" id="feedback"><div class="wrap feedback-grid"><div class="feedback-copy"><div class="kicker">Built with XO India</div><h2 class="display">Make this<br>site<br>better.</h2><p>Tell us what would make this campaign clearer, more useful or more exciting. <strong>Suggestions are reviewed to improve the campaign. No rewards, tickets, or artist access are promised.</strong></p></div><div class="feedback-card"><div style="display:flex;align-items:center;gap:10px;background:rgba(255,183,3,0.1);border:1px solid rgba(255,183,3,0.35);padding:10px 14px;border-radius:10px;margin-bottom:18px;font-size:11px;color:#ffe599;line-height:1.5;"><span>✓</span><div><strong>Feedback policy:</strong> Useful suggestions may shape future updates. We do not promise rewards, tickets, or artist access.</div></div><form class="feedback-form" id="feedback-form"><div style="opacity:0;position:absolute;top:0;left:0;height:0;width:0;z-index:-1;overflow:hidden;"><input type="text" name="fb_hp_field" tabindex="-1" autocomplete="off"></div><label>Email address <span style="color:#ff5a46;font-weight:700;">(Required for campaign updates)</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>What should we improve?<textarea name="idea" required minlength="10" maxlength="500" placeholder="For example: Add city leaderboards, a clearer promoter roadmap, more fan stories…"></textarea></label><label>What are you commenting on?<select name="topic" required><option value="">Choose one</option><option>Design and visuals</option><option>Campaign clarity</option><option>City voting</option><option>How to reach the team</option><option>Something else</option></select></label><div class="feedback-meta" id="feedback-note"><span>Your feedback is stored for campaign review.</span><strong><span id="feedback-total">0</span> ideas submitted</strong></div><button class="button" type="submit">Submit feedback →</button></form><div class="feedback-success" id="feedback-success" role="status">Thank you! Your feedback has been received.</div></div></div></section>
+    <section class="feedback-section" id="feedback"><div class="wrap feedback-grid"><div class="feedback-copy"><div class="kicker">Built with XO India</div><h2 class="display">Make this<br>site<br>better.</h2><p>Tell us what would make this campaign clearer, more useful or more exciting. <strong>Suggestions are reviewed to improve the campaign. No rewards, tickets, or artist access are promised.</strong></p></div><div class="feedback-card"><div style="display:flex;align-items:center;gap:10px;background:rgba(255,183,3,0.1);border:1px solid rgba(255,183,3,0.35);padding:10px 14px;border-radius:10px;margin-bottom:18px;font-size:11px;color:#ffe599;line-height:1.5;"><span>✓</span><div><strong>Feedback policy:</strong> Useful suggestions may shape future updates. We do not promise rewards, tickets, or artist access.</div></div><form class="feedback-form" id="feedback-form"><div style="opacity:0;position:absolute;top:0;left:0;height:0;width:0;z-index:-1;overflow:hidden;"><input type="text" name="fb_hp_field" tabindex="-1" autocomplete="off"></div><label>Email address <span style="color:#ff5a46;font-weight:700;">(Required for campaign updates)</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>What should we improve?<textarea name="idea" required minlength="10" maxlength="500" placeholder="For example: a Hindi version of the site, city-wise fan meetups, a monthly demand report post…"></textarea></label><label>What are you commenting on?<select name="topic" required><option value="">Choose one</option><option>Design and visuals</option><option>Campaign clarity</option><option>City voting</option><option>How to reach the team</option><option>Something else</option></select></label><div class="feedback-meta" id="feedback-note"><span>Your feedback is stored for campaign review.</span><strong><span id="feedback-total" class="is-loading">…</span> ideas submitted</strong></div><button class="button" type="submit">Submit feedback →</button></form><div class="feedback-success" id="feedback-success" role="status">Thank you! Your feedback has been received.</div></div></div></section>
   </main>
   <footer>
   <div class="wrap" style="margin-bottom:28px;">
@@ -1188,6 +1272,11 @@
   <div class="wrap footer-line">
     <span><strong>Independent fan-led initiative.</strong> Not affiliated with, endorsed by, sponsored by, or officially connected to The Weeknd, XO, Republic Records or their representatives. Hero photo: <a href="https://commons.wikimedia.org/wiki/File:The_Weeknd.jpg" target="_blank" rel="noopener">Vincent srv</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, cropped and colour-treated. Archive photo: <a href="https://commons.wikimedia.org/wiki/File:The_Weeknd_by_David_Hwang.jpg" target="_blank" rel="noopener">David Hwang</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</span>
     <span>India campaign / no payments accepted</span>
+      <nav class="footer-legal" aria-label="Legal and contact">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:aayyuusshhw@gmail.com">Contact: aayyuusshhw@gmail.com</a>
+      </nav>
   </div>
 </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
@@ -1203,6 +1292,18 @@
       { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
     );
 
+    // Confirmation-email backend. GitHub Pages is static, so '/api/send-email'
+    // cannot work here. Set this to a Supabase Edge Function or Cloudflare
+    // Worker URL (holding the Resend API key server-side) to enable emails.
+    // Empty = skip silently; the fan pass is the primary post-vote reward.
+    const EMAIL_ENDPOINT = '';
+
+    function setCount(el, value) {
+      if (!el) return;
+      el.textContent = Number(value).toLocaleString('en-IN');
+      el.classList.remove('is-loading');
+    }
+
     // --- Live vote counter from Supabase ---
     async function fetchVoteCount() {
       try {
@@ -1210,9 +1311,12 @@
           .from('votes')
           .select('city', { count: 'exact', head: true });
         if (!error && typeof count === 'number') {
-          voteTotal.textContent = count.toLocaleString('en-IN');
+          setCount(voteTotal, count);
+          setCount(document.getElementById('sticky-vote-count'), count);
+          return count;
         }
-      } catch (_) { /* silently fail, keep showing dash */ }
+      } catch (_) { /* keep loading state */ }
+      return null;
     }
     fetchVoteCount();
 
@@ -1245,12 +1349,19 @@
         });
         
         const totalFans = allVotes.length;
-        const totalFansElem = document.getElementById('lb-total-fans');
-        if (totalFansElem) totalFansElem.textContent = totalFans.toLocaleString('en-IN');
-        const citiesElem = document.getElementById('lb-cities');
-        if (citiesElem) citiesElem.textContent = distinctCities.toLocaleString('en-IN');
-        const goalCurrentElem = document.getElementById('lb-goal-current');
-        if (goalCurrentElem) goalCurrentElem.textContent = totalFans.toLocaleString('en-IN');
+        const totalPreferences = Object.values(cityCounts).reduce((a, b) => a + b, 0);
+        // Single source of truth: every counter below comes from this fetch.
+        setCount(document.getElementById('lb-total-fans'), totalFans);
+        setCount(document.getElementById('lb-cities'), distinctCities);
+        setCount(document.getElementById('lb-goal-current'), totalFans);
+        setCount(document.getElementById('pulse-live-fans'), totalFans);
+        setCount(document.getElementById('pulse-live-cities'), distinctCities);
+        setCount(voteTotal, totalFans);
+        setCount(document.getElementById('sticky-vote-count'), totalFans);
+        const goalPctElem = document.getElementById('lb-goal-pct');
+        if (goalPctElem) goalPctElem.textContent = ((totalFans / 10000) * 100).toFixed(1) + '%';
+        const prefNote = document.getElementById('lb-pref-note');
+        if (prefNote) prefNote.textContent = totalPreferences.toLocaleString('en-IN') + ' city preferences from ' + totalFans.toLocaleString('en-IN') + ' fans — each fan can choose up to 3 cities, so city totals add up to more than the number of fans.';
         
         const goalPercent = Math.min(100, (totalFans / 10000) * 100);
         const goalBarElem = document.getElementById('lb-goal-bar');
@@ -1284,7 +1395,7 @@
                 <div class="lb-bar" style="width: ${barWidth}%"></div>
               </div>
               <div class="lb-votes">${item.votes.toLocaleString('en-IN')}</div>
-              <button type="button" class="lb-vote-btn" onclick="quickVoteForCity('${item.city.replace(/'/g, "\\'")}')">+ Vote</button>
+              <button type="button" class="lb-vote-btn" aria-label="Vote for ${item.city.replace(/[&<>"']/g, '')}" onclick="quickVoteForCity('${item.city.replace(/'/g, "\\'")}')">+ Vote</button>
             `;
             tableContainer.appendChild(row);
           });
@@ -1443,11 +1554,14 @@
 
         lastSubmitTime = Date.now();
         form.style.display = 'none';
-        fetchVoteCount();
+        document.body.classList.add('has-voted');
+
+        // Fresh count AFTER insert so the pass number is this fan's number.
+        const freshCount = await fetchVoteCount();
         fetchLeaderboard();
 
         // Generate and reveal Digital Fan Pass
-        const currentCount = parseInt(voteTotal.textContent.replace(/[^0-9]/g, '')) || 150;
+        const currentCount = freshCount || parseInt(voteTotal.textContent.replace(/[^0-9]/g, '')) || 1;
         const passId = 'XO-IND-' + String(currentCount).padStart(4, '0');
         
         document.getElementById('pass-id-number').textContent = passId;
@@ -1473,9 +1587,10 @@
           downloadBtn.onclick = () => downloadPassAsImage(cleanName, passId, selectedCity);
         }
 
-        // Send confirmation email in background if serverless function available
+        // Confirmation email only if a backend endpoint is configured
+        // (see EMAIL_ENDPOINT above — needs Edge Function/Worker + Resend).
         try {
-          fetch('/api/send-email', {
+          if (EMAIL_ENDPOINT) fetch(EMAIL_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ to: cleanEmail, name: cleanName, city: selectedCity, passId: passId })
@@ -1502,7 +1617,7 @@
           .from('feedback')
           .select('id', { count: 'exact', head: true });
         if (!error && typeof count === 'number') {
-          feedbackTotal.textContent = count.toLocaleString('en-IN');
+          setCount(feedbackTotal, count);
         }
       } catch (_) {}
     }
@@ -1602,17 +1717,18 @@
         document.querySelectorAll('.album').forEach((card, index) => {
           const wanted = normalise(releaseNames[index]);
           const release = records.find(item => normalise(item.collectionName || '').includes(wanted));
-          if (!release || !release.artworkUrl100) return;
+          if (!release || !release.artworkUrl100) { card.classList.add('no-art'); return; }
           const cover = document.createElement('img');
           cover.className = 'album-cover';
           cover.alt = `${releaseNames[index]} album artwork`;
           cover.loading = 'lazy';
           cover.referrerPolicy = 'no-referrer';
+          cover.onerror = () => { cover.remove(); card.classList.add('no-art'); };
           cover.src = release.artworkUrl100.replace('100x100bb', '900x900bb');
           card.prepend(cover);
         });
       })
-      .catch(() => {});
+      .catch(() => { document.querySelectorAll('.album').forEach(card => card.classList.add('no-art')); });
   
     // --- Community Transparency Modal Logic ---
     const transparencyModal = document.getElementById('transparency-modal');
@@ -1646,13 +1762,22 @@
       });
     }
 
-    // Show only once if not previously dismissed
-    window.addEventListener('DOMContentLoaded', () => {
-      let dismissed = false;
-      try { dismissed = localStorage.getItem('xo_transparency_dismissed') === 'true'; } catch(_) {}
-      if (!dismissed) {
-        setTimeout(openTransparencyModal, 450);
-      }
+    // Slim transparency bar (never blocks the hero). Full note opens on demand.
+    const transparencyBar = document.getElementById('transparency-bar');
+    function hideTransparencyBar() { if (transparencyBar) transparencyBar.hidden = true; }
+    try {
+      if (localStorage.getItem('xo_transparency_bar_dismissed') === 'true' ||
+          localStorage.getItem('xo_transparency_dismissed') === 'true') hideTransparencyBar();
+    } catch(_) {}
+    const tbDismiss = document.getElementById('tb-dismiss');
+    if (tbDismiss) tbDismiss.addEventListener('click', () => {
+      hideTransparencyBar();
+      try { localStorage.setItem('xo_transparency_bar_dismissed', 'true'); } catch(_) {}
+    });
+    const tbRead = document.getElementById('tb-read-note');
+    if (tbRead) tbRead.addEventListener('click', openTransparencyModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && transparencyModal && transparencyModal.classList.contains('active')) closeTransparencyModal();
     });
 
     // --- Quick Vote shortcut from Leaderboard ---
@@ -1719,11 +1844,11 @@
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 italic 28px Montserrat, Arial, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('XO INDIA // OFFICIAL FAN PASS', x0 + 36, y0 + 60);
+      ctx.fillText('XO INDIA // FAN PASS', x0 + 36, y0 + 60);
 
       ctx.textAlign = 'right';
       ctx.font = '700 20px "DM Mono", monospace';
-      ctx.fillText('✦ VERIFIED', x0 + cw - 36, y0 + 60);
+      ctx.fillText('✦ FAN PASS', x0 + cw - 36, y0 + 60);
 
       // Card Main Titles
       ctx.textAlign = 'center';
@@ -1735,7 +1860,7 @@
 
       ctx.fillStyle = '#ffb703';
       ctx.font = '700 20px "DM Mono", monospace';
-      ctx.fillText('OFFICIAL FAN DEMAND REGISTRATION', 540, y0 + 305);
+      ctx.fillText('FAN DEMAND REGISTRATION', 540, y0 + 305);
 
       // Pass ID Box
       const idBoxY = y0 + 350;
@@ -1750,7 +1875,7 @@
       }
       ctx.fillStyle = '#8a8594';
       ctx.font = '500 17px "DM Mono", monospace';
-      ctx.fillText('OFFICIAL FAN PASS ID', 540, idBoxY + 36);
+      ctx.fillText('FAN PASS ID', 540, idBoxY + 36);
       ctx.fillStyle = '#ff4b36';
       ctx.font = '900 44px "DM Mono", monospace';
       ctx.fillText(passId, 540, idBoxY + 85);
@@ -1795,7 +1920,7 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = '#7a7682';
       ctx.font = '500 15px "DM Mono", monospace';
-      ctx.fillText('Non-ticketing demand credential • Share to amplify India tour demand', 540, y0 + 840);
+      ctx.fillText('Fan-made pass, not a ticket • Share to amplify India demand', 540, y0 + 840);
 
       // Footer CTA
       ctx.fillStyle = '#d8d2cf';
@@ -1846,8 +1971,9 @@
 
     footageBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        footageBtns.forEach(b => b.classList.remove('active'));
+        footageBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         const vidId = btn.getAttribute('data-vid');
         const vidTitle = btn.getAttribute('data-title');
         if (liveIframe) {
@@ -1870,12 +1996,17 @@
           ambientAudio.volume = 0.6;
           ambientAudio.play().then(() => {
             ambientWidget.classList.add('playing');
-            soundLabel.textContent = 'Playing Stadium Audio';
-          }).catch(() => {});
+            ambientWidget.setAttribute('aria-pressed', 'true');
+            soundLabel.textContent = 'Concert Atmosphere • On';
+          }).catch(() => {
+            ambientWidget.setAttribute('aria-pressed', 'false');
+            soundLabel.textContent = 'Concert Atmosphere • Off';
+          });
         } else {
           ambientAudio.pause();
           ambientWidget.classList.remove('playing');
-          soundLabel.textContent = 'Concert Atmosphere';
+          ambientWidget.setAttribute('aria-pressed', 'false');
+          soundLabel.textContent = 'Concert Atmosphere • Off';
         }
       });
     }
@@ -1908,17 +2039,54 @@
 
     // --- FAQ Accordion ---
     document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.setAttribute('aria-expanded', 'false');
       btn.addEventListener('click', () => {
         const item = btn.closest('.faq-item');
         const wasActive = item.classList.contains('active');
         document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-        if (!wasActive) item.classList.add('active');
+        document.querySelectorAll('.faq-question').forEach(b => b.setAttribute('aria-expanded', 'false'));
+        if (!wasActive) { item.classList.add('active'); btn.setAttribute('aria-expanded', 'true'); }
       });
     });
+
+    // --- Sticky vote bar: show after hero, hide while the form is in view ---
+    const stickyBar = document.getElementById('sticky-vote-bar');
+    const joinSection = document.getElementById('join');
+    if (stickyBar && joinSection && 'IntersectionObserver' in window) {
+      let formVisible = false;
+      const updateSticky = () => {
+        stickyBar.classList.toggle('show', window.scrollY > 520 && !formVisible);
+      };
+      new IntersectionObserver(entries => {
+        formVisible = entries[0].isIntersecting;
+        updateSticky();
+      }, { threshold: 0.12 }).observe(joinSection);
+      window.addEventListener('scroll', updateSticky, { passive: true });
+      updateSticky();
+    }
+
+    // --- Share copy button (leaderboard) ---
+    const shareCopy = document.getElementById('share-copy');
+    if (shareCopy) {
+      shareCopy.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('https://theweeknd.co.in')
+            .then(() => showToast('📋 Campaign link copied to clipboard!'))
+            .catch(() => showToast('Link: https://theweeknd.co.in'));
+        } else {
+          showToast('Link: https://theweeknd.co.in');
+        }
+      });
+    }
   </script>
 
+  <div class="sticky-vote-bar" id="sticky-vote-bar">
+    <span><strong id="sticky-vote-count" class="is-loading">…</strong> fans voted · goal 10,000</span>
+    <a href="#join">Vote your city →</a>
+  </div>
+
   <!-- AMBIENT CONCERT ATMOSPHERE WIDGET -->
-  <button id="ambient-sound-widget" class="sound-toggle-pill" type="button" aria-label="Toggle concert stadium ambience">
+  <button id="ambient-sound-widget" class="sound-toggle-pill" type="button" aria-label="Toggle concert stadium ambience" aria-pressed="false">
     <span class="sound-bars">
       <span class="sound-bar"></span>
       <span class="sound-bar"></span>
