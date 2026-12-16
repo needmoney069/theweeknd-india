@@ -1039,11 +1039,11 @@
       <div class="wrap">
         <div class="section-head"><div><div class="kicker">The Weeknd X India / YouTube</div><h2 class="display" id="videos-title">Watch the<br>movement.</h2></div><p class="section-copy">Fan edits, live moments and one question: which Indian city should hear The Weeknd first? Watch, share and add your city to the campaign.</p></div>
         <div class="video-feature">
-          <div class="video-player"><iframe src="https://www.youtube-nocookie.com/embed/NRVRuylTWgg" title="The Weeknd Sang Out of Time With Fans — The Weeknd X India" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-          <div class="video-feature-copy"><small>Featured fan edit / Out of Time</small><h3>A moment worth sharing.</h3><p>One crowd, one song, thousands of voices. If India deserves its own night, help us show how many fans are ready.</p><a class="button" href="https://www.youtube.com/@theweekndindia" target="_blank" rel="noopener noreferrer">Visit our YouTube channel ↗</a></div>
+          <div class="video-player"><iframe id="featured-short" src="https://www.youtube-nocookie.com/embed/66JA0d5f_h0" title="The Weeknd – Hong Kong (Live Lyrics) — The Weeknd X India" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="video-feature-copy"><small id="featured-short-label">🔥 Most watched / 30K views</small><h3 id="featured-short-title">The Weeknd – Hong Kong (Live Lyrics)</h3><p>Our most watched Short right now. If India deserves its own night, help us show how many fans are ready.</p><a class="button" href="https://www.youtube.com/@theweekndindia" target="_blank" rel="noopener noreferrer">Visit our YouTube channel ↗</a></div>
         </div>
-        <div class="shorts-heading"><h3>Latest Shorts</h3><a href="https://www.youtube.com/@theweekndindia/shorts" target="_blank" rel="noopener noreferrer">See all on YouTube ↗</a></div>
-        <div class="short-grid">
+        <div class="shorts-heading"><h3>Most watched Shorts 🔥</h3><a href="https://www.youtube.com/@theweekndindia/shorts" target="_blank" rel="noopener noreferrer">See all on YouTube ↗</a></div>
+        <div class="short-grid" id="short-grid">
           <a class="short-card" href="https://www.youtube.com/shorts/YABysJvIjSQ" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd Live: Which Indian City? on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/YABysJvIjSQ/hqdefault.jpg" alt="The Weeknd Live: Which Indian City? video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Take My Breath</small><strong>The Weeknd Live: Which Indian City?</strong><em>Watch on YouTube ↗</em></div></a>
           <a class="short-card" href="https://www.youtube.com/shorts/aEUAp2lJiZk" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd — Could You Stay Quiet? on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/aEUAp2lJiZk/hqdefault.jpg" alt="The Weeknd — Could You Stay Quiet? video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Die For You</small><strong>The Weeknd — Could You Stay Quiet?</strong><em>Watch on YouTube ↗</em></div></a>
           <a class="short-card" href="https://www.youtube.com/shorts/NRVRuylTWgg" target="_blank" rel="noopener noreferrer" aria-label="Watch The Weeknd Sang Out of Time With Fans on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/NRVRuylTWgg/hqdefault.jpg" alt="The Weeknd Sang Out of Time With Fans video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>Out of Time</small><strong>The Weeknd Sang Out of Time With Fans</strong><em>Watch on YouTube ↗</em></div></a>
@@ -1297,6 +1297,33 @@
     // Worker URL (holding the Resend API key server-side) to enable emails.
     // Empty = skip silently; the fan pass is the primary post-vote reward.
     const EMAIL_ENDPOINT = 'https://dtwqytlholkfofpsnphl.supabase.co/functions/v1/send-vote-email';
+
+    // Most-watched Shorts first: live view counts via Supabase Edge Function.
+    // Falls back silently to the hard-coded cards if unavailable.
+    (async () => {
+      try {
+        const r = await fetch('https://dtwqytlholkfofpsnphl.supabase.co/functions/v1/yt-top-shorts');
+        if (!r.ok) return;
+        const { shorts } = await r.json();
+        if (!shorts || !shorts.length) return;
+        const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const grid = document.getElementById('short-grid');
+        if (grid) {
+          grid.innerHTML = shorts.map((s, i) => `
+          <a class="short-card" href="https://www.youtube.com/shorts/${s.id}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${esc(s.title)} on YouTube"><div class="short-thumb"><img src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg" alt="${esc(s.title)} video thumbnail" loading="lazy"></div><div class="short-card-copy"><small>${i === 0 ? '🔥 #1 · ' : '#' + (i + 1) + ' · '}${esc(s.views)}</small><strong>${esc(s.title)}</strong><em>Watch on YouTube ↗</em></div></a>`).join('');
+        }
+        const top = shorts[0];
+        const frame = document.getElementById('featured-short');
+        if (frame && top) {
+          frame.src = 'https://www.youtube-nocookie.com/embed/' + top.id;
+          frame.title = top.title + ' — The Weeknd X India';
+          const label = document.getElementById('featured-short-label');
+          const title = document.getElementById('featured-short-title');
+          if (label) label.textContent = '🔥 Most watched / ' + top.views;
+          if (title) title.textContent = top.title;
+        }
+      } catch (_) {}
+    })();
 
     function setCount(el, value) {
       if (!el) return;
